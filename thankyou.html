@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por contactarnos! - Launchify</title>
+    <meta name="description" content="Hemos recibido tus datos correctamente.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark">
+
+    <!-- Navigation -->
+    <nav class="navbar" style="background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); padding: 1rem 0;">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">Launchify</a>
+            <a href="index.html" class="btn btn-outline nav-cta">Volver al inicio</a>
+        </div>
+    </nav>
+
+    <!-- Thank You Section -->
+    <section class="hero" style="min-height: 80vh; padding-top: 8rem; align-items: center; text-align: center;">
+        <div class="blob blob-2" style="background: radial-gradient(circle, var(--primary) 0%, transparent 70%);"></div>
+        <div class="container">
+            <div class="glass-card" style="max-width: 600px; margin: 0 auto; padding: 4rem 2rem; position: relative; overflow: hidden;">
+                <!-- Decoración -->
+                <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(139, 92, 246, 0.2); border-radius: 50%; filter: blur(30px);"></div>
+                
+                <div class="icon-box" style="margin: 0 auto 2rem; width: 80px; height: 80px; font-size: 3rem; background: linear-gradient(135deg, #10b981, #059669); border-color: transparent; color: white;">
+                    <i class='bx bx-check'></i>
+                </div>
+                
+                <h1 class="hero-title" style="font-size: clamp(2rem, 3vw, 2.5rem); margin-bottom: 1rem; line-height: 1.2;">¡Perfecto! Tu paquete Launchify está en marcha – Lanza tu negocio en 48 horas.</h1>
+                <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+                    Gracias por confiar en Launchify, <strong id="customerName" style="color: white;">[Nombre]</strong>. Hemos recibido tu formulario y nuestro equipo ya está trabajando en tu landing page personalizada, branding pro, automatizaciones listas y asesoría rápida.
+                </p>
+                
+                <div style="background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 10px; margin-bottom: 2.5rem; text-align: left; border: 1px solid var(--border-light);">
+                    <h4 style="font-family: var(--font-heading); margin-bottom: 0.5rem; color: white;">¿Qué sigue ahora?</h4>
+                    <ul style="list-style: none; padding: 0; color: var(--text-muted);">
+                        <li style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class='bx bxl-whatsapp' style="color: #25D366; font-size: 1.2rem;"></i> <strong>Paso 1:</strong> Te enviaremos un WhatsApp en menos de 24h.
+                        </li>
+                        <li style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class='bx bx-calendar' style="color: var(--primary); font-size: 1.2rem;"></i> <strong>Paso 2:</strong> Programaremos tu asesoría de 30 min.
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class='bx bx-rocket' style="color: var(--secondary); font-size: 1.2rem;"></i> <strong>Paso 3:</strong> ¡Comenzamos a construir tu ecosistema!
+                        </li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Mientras tanto, puedes seguirnos en nuestras redes o volver al inicio.</p>
+                    <a href="index.html" class="btn btn-primary" style="padding: 0.75rem 2rem;">Volver al Inicio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <a href="index.html" class="logo">Launchify</a>
+                <p>Tu visión, nuestra ejecución.</p>
+            </div>
+            <div class="footer-copy">
+                &copy; <span id="year"></span> Launchify. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Extraer nombre del parámetro de la URL (GET) proveniente de funnel.html
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const firstName = urlParams.get('firstName');
+            const nameElement = document.getElementById('customerName');
+            
+            if (firstName && firstName.trim() !== '') {
+                nameElement.textContent = firstName;
+            } else {
+                nameElement.textContent = "emprendedor"; // Fallback por si entran sin formulario
+            }
+        });
+    </script>
+</body>
+</html>

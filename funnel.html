@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launchify - Comienza tu proyecto</title>
+    <meta name="description" content="Déjanos tus datos para comenzar a crear tu presencia digital inolvidable con Launchify.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark">
+
+    <!-- Navigation -->
+    <nav class="navbar" style="background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); padding: 1rem 0;">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">Launchify</a>
+            <a href="index.html" class="btn btn-outline nav-cta">Volver al inicio</a>
+        </div>
+    </nav>
+
+    <!-- Funnel Hero & Form Section -->
+    <section class="hero" style="min-height: 80vh; padding-top: 8rem; align-items: flex-start;">
+        <div class="blob blob-1"></div>
+        <div class="container">
+            <div class="cta-wrapper" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto; gap: 2rem;">
+                
+                <div class="cta-info" style="text-align: center;">
+                    <span class="badge">Estás a un paso 🚀</span>
+                    <h1 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">Cuéntanos sobre tu proyecto</h1>
+                    <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">Completa este breve formulario y en menos de 24 horas nos pondremos en contacto contigo vía WhatsApp para guiarte en tus próximos pasos.</p>
+                </div>
+                
+                <div class="contact-form-wrapper glass-card" style="padding: 2.5rem;">
+                    <!-- Simulamos que al enviar redirige a la Thank You Page -->
+                    <form id="funnelForm" action="thankyou.html" method="GET" class="contact-form">
+                        
+                        <!-- Progreso visual simple -->
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+                            <span style="color: var(--primary); font-weight: 500;"><i class='bx bx-check-circle'></i> Información Básica</span>
+                            <span style="color: var(--text-muted);">Paso 1 de 1</span>
+                        </div>
+
+                        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="firstName">Nombre *</label>
+                                <input type="text" id="firstName" placeholder="Ej. Juan" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="lastName">Apellido</label>
+                                <input type="text" id="lastName" placeholder="Ej. Pérez">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Correo electrónico profesional *</label>
+                            <input type="email" id="email" placeholder="tu@empresa.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="whatsapp">Teléfono / WhatsApp *</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <select style="width: 100px; padding: 1rem 0.5rem;" required>
+                                    <option value="+57">🇨🇴 +57</option>
+                                    <option value="+58">🇻🇪 +58</option>
+                                    <option value="+52">🇲🇽 +52</option>
+                                    <option value="+34">🇪🇸 +34</option>
+                                    <option value="+1">🇺🇸 +1</option>
+                                </select>
+                                <input type="tel" id="whatsapp" placeholder="300 123 4567" required style="flex-grow: 1;">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessStage">¿En qué etapa está tu negocio? *</label>
+                            <select id="businessStage" required>
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="idea">Tengo una idea y quiero lanzarla</option>
+                                <option value="starting">Acabo de empezar (Tengo mis primeros clientes)</option>
+                                <option value="scaling">Ya vendo y quiero escalar (Automatizar/Mejorar branding)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mainGoal">¿Cuál es tu principal objetivo con nosotros?</label>
+                            <select id="mainGoal">
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="landing">Crear una Landing Page funcional</option>
+                                <option value="branding">Diseño de marca / Refresh de imagen</option>
+                                <option value="automation">Automatizar recepción de leads</option>
+                                <option value="all">Todo el paquete inicial (Landing + Branding + Auto)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Comentarios adicionales</label>
+                            <textarea id="message" rows="3" placeholder="Ej. Mi negocio es sobre consultoría financiera para mujeres..."></textarea>
+                        </div>
+                        
+                        <div class="guarantee" style="margin-bottom: 1.5rem; padding: 1rem;">
+                            <i class='bx bxs-lock-alt' style="font-size: 1.2rem;"></i>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Tus datos están seguros y no enviamos spam.</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Enviar mis datos y continuar <i class='bx bx-right-arrow-alt'></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <a href="index.html" class="logo">Launchify</a>
+                <p>Tu visión, nuestra ejecución.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html#quienes-somos">Quiénes Somos</a>
+                <a href="index.html#servicios">Servicios</a>
+                <a href="index.html#portafolio">Portafolio / Casos</a>
+            </div>
+            <div class="footer-copy">
+                &copy; <span id="year"></span> Launchify. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Set year for the new page just in case
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
